@@ -123,7 +123,7 @@ onReachBottom(() => {
 
 <template>
   <view class="shell">
-    <AppTopBar title="Campus Square" home-target="/pages/square/square" />
+    <AppTopBar title="学习圈" home-target="/pages/square/square" />
 
     <view class="page">
       <view class="hero">
@@ -195,7 +195,7 @@ onReachBottom(() => {
             <text class="resource-title">{{ resource.fileName }}</text>
             <text class="resource-meta">{{ fileType(resource) }} · {{ formatFileSize(resource.fileSize) }}</text>
           </view>
-          <AppIcon name="download" :size="27" color="#005bc8" />
+          <AppIcon name="download" :size="27" color="#0058bc" />
         </view>
       </view>
 
@@ -210,12 +210,12 @@ onReachBottom(() => {
 <style scoped>
 .shell {
   min-height: 100vh;
-  background: #f7f7fb;
+  background: #faf9fe;
 }
 
 .page {
   min-height: 100vh;
-  padding: 42rpx 34rpx 132rpx;
+  padding: 48rpx 40rpx 152rpx;
 }
 
 .hero-title,
@@ -233,32 +233,33 @@ onReachBottom(() => {
 }
 
 .hero-title {
-  color: #0d1118;
-  font-size: 50rpx;
-  font-weight: 900;
-  line-height: 1;
+  color: #1a1b1f;
+  font-size: 56rpx;
+  font-weight: 600;
+  line-height: 68rpx;
 }
 
 .hero-subtitle {
-  margin-top: 24rpx;
-  color: #283447;
-  font-size: 28rpx;
+  margin-top: 16rpx;
+  color: #414755;
+  font-size: 32rpx;
+  line-height: 48rpx;
 }
 
 .feature-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30rpx;
-  margin: 72rpx 0 78rpx;
+  gap: 32rpx;
+  margin: 48rpx 0 88rpx;
 }
 
 .feature {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22rpx;
-  color: #0d1118;
-  font-size: 29rpx;
+  gap: 16rpx;
+  color: #1a1b1f;
+  font-size: 32rpx;
   font-weight: 500;
 }
 
@@ -266,62 +267,65 @@ onReachBottom(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 94rpx;
-  height: 94rpx;
-  border-radius: 28rpx;
-  box-shadow: 0 16rpx 34rpx rgba(34, 43, 68, 0.04);
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.03);
 }
 
 .feature.blue .feature-icon {
-  color: #005bc8;
-  background: #edf4ff;
+  color: #0058bc;
+  background: rgba(216, 226, 255, 0.3);
 }
 
 .feature.purple .feature-icon {
   color: #4b43d8;
-  background: #f1efff;
+  background: rgba(226, 223, 255, 0.3);
 }
 
 .feature.orange .feature-icon {
   color: #a83c08;
-  background: #fff0ea;
+  background: rgba(255, 219, 204, 0.3);
 }
 
 .section-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 28rpx;
+  margin-bottom: 32rpx;
 }
 
 .section-title text {
-  color: #0d1118;
-  font-size: 43rpx;
-  font-weight: 900;
+  color: #1a1b1f;
+  font-size: 48rpx;
+  font-weight: 500;
+  line-height: 64rpx;
 }
 
 .section-title button {
-  color: #005bc8;
-  font-size: 26rpx;
-  font-weight: 800;
+  color: #0058bc;
+  font-size: 28rpx;
+  font-weight: 600;
 }
 
 .circle-list {
   display: flex;
   flex-direction: column;
-  gap: 22rpx;
+  gap: 24rpx;
 }
 
 .circle-card {
-  padding: 30rpx 24rpx 24rpx;
-  border-radius: 30rpx;
-  background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.06);
+  padding: 24rpx;
+  overflow: hidden;
+  border-radius: 48rpx;
+  background: rgba(242, 242, 247, 0.8);
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(20rpx);
 }
 
 .circle-head {
   display: flex;
-  gap: 22rpx;
+  gap: 24rpx;
 }
 
 .circle-icon {
@@ -332,10 +336,10 @@ onReachBottom(() => {
   height: 56rpx;
   flex: 0 0 56rpx;
   border-radius: 50%;
-  background: #e6e7ec;
-  color: #394150;
-  font-size: 24rpx;
-  font-weight: 900;
+  background: #e3e2e7;
+  color: #414755;
+  font-size: 22rpx;
+  font-weight: 700;
 }
 
 .circle-copy {
@@ -351,21 +355,22 @@ onReachBottom(() => {
 }
 
 .circle-name {
-  color: #151820;
-  font-size: 30rpx;
-  font-weight: 600;
+  color: #1a1b1f;
+  font-size: 32rpx;
+  font-weight: 500;
+  line-height: 48rpx;
 }
 
 .member-count {
-  color: #283447;
+  color: #414755;
   font-size: 22rpx;
 }
 
 .circle-desc {
-  margin-top: 22rpx;
-  color: #283447;
-  font-size: 24rpx;
-  line-height: 1.45;
+  margin-top: 16rpx;
+  color: #414755;
+  font-size: 26rpx;
+  line-height: 39rpx;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -373,18 +378,18 @@ onReachBottom(() => {
 
 .join-btn {
   width: 100%;
-  height: 56rpx;
-  margin-top: 20rpx;
-  border-radius: 30rpx;
-  background: #005bc8;
+  height: 60rpx;
+  margin-top: 16rpx;
+  border-radius: 64rpx;
+  background-color: #0058bc !important;
   color: #ffffff;
   font-size: 24rpx;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .join-btn.joined {
-  background: #eef3ff;
-  color: #005bc8;
+  background-color: rgba(216, 226, 255, 0.5) !important;
+  color: #0058bc;
 }
 
 .circle-meta {
@@ -394,7 +399,7 @@ onReachBottom(() => {
 }
 
 .resource-head {
-  margin-top: 72rpx;
+  margin-top: 88rpx;
 }
 
 .resource-list {
@@ -405,28 +410,28 @@ onReachBottom(() => {
 .resource-item {
   display: flex;
   align-items: center;
-  gap: 22rpx;
-  min-height: 104rpx;
-  border-bottom: 1rpx solid #e2e4eb;
+  gap: 24rpx;
+  min-height: 116rpx;
+  border-bottom: 1rpx solid rgba(193, 198, 215, 0.3);
 }
 
 .file-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 60rpx;
-  height: 60rpx;
+  width: 80rpx;
+  height: 80rpx;
   border-radius: 50%;
 }
 
 .file-icon.pdf {
-  color: #c81722;
-  background: #fff0f2;
+  color: #ba1a1a;
+  background: rgba(255, 218, 214, 0.2);
 }
 
 .file-icon.doc {
-  color: #005bc8;
-  background: #dbeaff;
+  color: #0058bc;
+  background: rgba(0, 112, 235, 0.2);
 }
 
 .resource-copy {
@@ -436,8 +441,8 @@ onReachBottom(() => {
 
 .resource-title {
   overflow: hidden;
-  color: #151820;
-  font-size: 27rpx;
+  color: #1a1b1f;
+  font-size: 32rpx;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -445,15 +450,15 @@ onReachBottom(() => {
 
 .resource-meta {
   margin-top: 10rpx;
-  color: #283447;
+  color: #414755;
   font-size: 22rpx;
 }
 
 .empty-card {
   padding: 56rpx 30rpx;
-  border-radius: 30rpx;
-  background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.06);
+  border-radius: 48rpx;
+  background: rgba(242, 242, 247, 0.8);
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.03);
   text-align: center;
 }
 

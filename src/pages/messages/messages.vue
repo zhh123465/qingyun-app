@@ -157,7 +157,7 @@ onPullDownRefresh(() => {
 
 <template>
   <view class="shell">
-    <AppTopBar :title="currentPeer ? currentPeer.nickname : 'Campus Square'" home-target="/pages/square/square" />
+    <AppTopBar :title="currentPeer ? currentPeer.nickname : '消息'" home-target="/pages/square/square" />
 
     <view class="page" :class="{ chatting: currentPeer }">
       <template v-if="currentPeer">
@@ -251,7 +251,7 @@ onPullDownRefresh(() => {
               @tap="openNotification(item)"
             >
               <view class="avatar notice">
-                <AppIcon name="message" :size="30" color="#005bc8" />
+                <AppIcon name="message" :size="30" color="#0058bc" />
               </view>
               <view class="conversation-copy">
                 <view class="conversation-head">
@@ -280,7 +280,7 @@ onPullDownRefresh(() => {
 
 .page {
   min-height: 100vh;
-  padding: 46rpx 36rpx 132rpx;
+  padding: 48rpx 40rpx 152rpx;
 }
 
 .page.chatting {
@@ -307,15 +307,18 @@ onPullDownRefresh(() => {
 }
 
 .hero-title {
-  color: #0d1118;
-  font-size: 56rpx;
-  font-weight: 900;
+  color: #1a1b1f;
+  font-size: 68rpx;
+  font-weight: 500;
+  letter-spacing: -1.7rpx;
+  line-height: 82rpx;
 }
 
 .hero-subtitle {
-  margin-top: 18rpx;
-  color: #283447;
-  font-size: 27rpx;
+  margin-top: 8rpx;
+  color: #414755;
+  font-size: 30rpx;
+  line-height: 40rpx;
 }
 
 .compose-btn {
@@ -325,47 +328,49 @@ onPullDownRefresh(() => {
   width: 88rpx;
   height: 88rpx;
   border-radius: 50%;
-  background: #0077f4;
-  box-shadow: 0 18rpx 34rpx rgba(0, 91, 200, 0.22);
+  background-color: #0070eb !important;
+  box-shadow: 0 18rpx 34rpx rgba(0, 88, 188, 0.2) !important;
 }
 
 .segment {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
-  margin: 50rpx 0 22rpx;
-  padding: 6rpx;
-  border-radius: 36rpx;
-  background: #f0f0f6;
+  margin: 48rpx 0 30rpx;
+  padding: 8rpx;
+  border-radius: 64rpx;
+  background: #f4f3f8;
 }
 
 .segment button {
   position: relative;
-  height: 64rpx;
-  border-radius: 24rpx;
-  color: #151820;
-  font-size: 27rpx;
-  font-weight: 600;
+  height: 68rpx;
+  border-radius: 12rpx;
+  color: #414755;
+  font-size: 26rpx;
+  font-weight: 500;
+  letter-spacing: 0.52rpx;
 }
 
 .segment button.active {
-  background: #ffffff;
-  box-shadow: 0 8rpx 22rpx rgba(34, 43, 68, 0.05);
+  color: #1a1b1f;
+  background-color: #faf9fe !important;
+  box-shadow: 0 2rpx 2rpx rgba(0, 0, 0, 0.05) !important;
 }
 
 .segment-dot {
   position: absolute;
   top: 16rpx;
-  right: 30rpx;
-  width: 14rpx;
-  height: 14rpx;
+  right: 32rpx;
+  width: 16rpx;
+  height: 16rpx;
   border-radius: 50%;
-  background: #c81722;
+  background: #ba1a1a;
 }
 
 .read-all {
   margin: 0 0 22rpx auto;
-  color: #005bc8;
+  color: #0058bc;
   font-size: 24rpx;
   font-weight: 800;
 }
@@ -373,22 +378,23 @@ onPullDownRefresh(() => {
 .conversation-list {
   display: flex;
   flex-direction: column;
-  gap: 28rpx;
+  gap: 20rpx;
 }
 
 .conversation-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 24rpx;
-  min-height: 100rpx;
+  gap: 32rpx;
+  min-height: 112rpx;
+  padding: 17rpx 0;
 }
 
 .conversation-card.unread {
-  padding: 26rpx 28rpx;
-  border-radius: 62rpx;
+  padding: 34rpx;
+  border-radius: 96rpx;
   background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.07);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.05);
 }
 
 .avatar {
@@ -396,19 +402,19 @@ onPullDownRefresh(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 82rpx;
-  height: 82rpx;
-  flex: 0 0 82rpx;
+  width: 112rpx;
+  height: 112rpx;
+  flex: 0 0 112rpx;
   overflow: hidden;
   border-radius: 50%;
-  background: #e6e7ec;
+  background: #e3e2e7;
   color: #ffffff;
-  font-size: 27rpx;
-  font-weight: 900;
+  font-size: 44rpx;
+  font-weight: 700;
 }
 
 .avatar.notice {
-  background: #eef3ff;
+  background: rgba(216, 226, 255, 0.3);
 }
 
 .avatar image {
@@ -420,9 +426,9 @@ onPullDownRefresh(() => {
   position: absolute;
   right: 0;
   bottom: 6rpx;
-  width: 18rpx;
-  height: 18rpx;
-  border: 3rpx solid #ffffff;
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid #faf9fe;
   border-radius: 50%;
   background: #22c55e;
 }
@@ -441,40 +447,44 @@ onPullDownRefresh(() => {
 
 .name {
   overflow: hidden;
-  color: #151820;
-  font-size: 31rpx;
+  color: #1a1b1f;
+  font-size: 34rpx;
   font-weight: 500;
+  letter-spacing: -0.34rpx;
+  line-height: 48rpx;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .time {
-  color: #005bc8;
+  color: #0058bc;
   font-size: 22rpx;
   font-weight: 600;
+  letter-spacing: 1.32rpx;
   white-space: nowrap;
 }
 
 .preview {
   margin-top: 8rpx;
   overflow: hidden;
-  color: #151820;
-  font-size: 26rpx;
+  color: #414755;
+  font-size: 30rpx;
+  line-height: 40rpx;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .unread-dot {
-  width: 16rpx;
-  height: 16rpx;
+  width: 20rpx;
+  height: 20rpx;
   border-radius: 50%;
-  background: #005bc8;
+  background: #0058bc;
 }
 
 .empty-card {
   padding: 70rpx 30rpx;
-  border-radius: 30rpx;
-  background: #f7f7fb;
+  border-radius: 48rpx;
+  background: #f4f3f8;
   text-align: center;
 }
 
@@ -499,7 +509,7 @@ onPullDownRefresh(() => {
 .back-btn {
   height: 60rpx;
   margin-bottom: 24rpx;
-  color: #005bc8;
+  color: #0058bc;
   font-size: 26rpx;
   font-weight: 800;
 }
@@ -527,7 +537,7 @@ onPullDownRefresh(() => {
 }
 
 .bubble-row.mine .bubble {
-  background: #005bc8;
+  background-color: #0058bc !important;
   color: #ffffff;
 }
 
@@ -569,7 +579,7 @@ onPullDownRefresh(() => {
   width: 124rpx;
   height: 72rpx;
   border-radius: 28rpx;
-  background: #005bc8;
+  background: #0058bc;
   color: #ffffff;
   font-size: 26rpx;
   font-weight: 800;

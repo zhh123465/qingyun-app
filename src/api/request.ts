@@ -35,6 +35,10 @@ function clearAuthSession() {
   uni.removeStorageSync("user");
 }
 
+function isAuthRequest(path: string) {
+  return path === "/auth" || path.startsWith("/auth/");
+}
+
 function redirectToLogin() {
   const pages = getCurrentPages();
   const currentRoute = pages[pages.length - 1]?.route;
@@ -54,12 +58,13 @@ function mapStatusMessage(statusCode: number, responseData: unknown) {
 export function request<T>(options: RequestOptions): Promise<ApiResponse<T>> {
   return new Promise((resolve, reject) => {
     const token = uni.getStorageSync("token");
+    const isPublicAuthRequest = isAuthRequest(options.url);
     const header: Record<string, string> = {
       "Content-Type": "application/json",
       ...options.header,
     };
 
-    if (token && token !== "GUEST_TOKEN") {
+    if (!isPublicAuthRequest && token && token !== "GUEST_TOKEN") {
       header.Authorization = token;
     }
 
@@ -73,7 +78,7 @@ export function request<T>(options: RequestOptions): Promise<ApiResponse<T>> {
         const statusCode = response.statusCode;
         const body = response.data as ApiResponse<T>;
 
-        if (statusCode === 401) {
+        if (statusCode === 401 && !isPublicAuthRequest) {
           clearAuthSession();
           redirectToLogin();
           reject(new Error("登录已失效，请重新登录"));
