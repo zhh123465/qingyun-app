@@ -81,7 +81,7 @@ function toggleRag() {
 
     <view class="composer">
       <button class="image-btn" @tap="toggleRag">
-        <AppIcon name="image" :size="30" :color="ragEnabled ? '#005bc8' : '#283447'" />
+        <AppIcon name="image" :size="30" :color="ragEnabled ? '#0058bc' : '#283447'" />
       </button>
       <input v-model="input" confirm-type="send" placeholder="输入你想问的问题..." @confirm="sendMessage()" />
       <AppIcon name="mic" :size="28" color="#283447" />
@@ -97,12 +97,12 @@ function toggleRag() {
 <style scoped>
 .shell {
   min-height: 100vh;
-  background: #f7f7fb;
+  background: #faf9fe;
 }
 
 .page {
   min-height: 100vh;
-  padding: 86rpx 36rpx 270rpx;
+  padding: 64rpx 40rpx 280rpx;
 }
 
 .hero {
@@ -116,11 +116,11 @@ function toggleRag() {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 148rpx;
-  height: 148rpx;
+  width: 160rpx;
+  height: 160rpx;
   border-radius: 50%;
-  background: linear-gradient(145deg, #9bc3ff 0%, #0077f4 100%);
-  box-shadow: 0 22rpx 48rpx rgba(0, 91, 200, 0.16);
+  background: linear-gradient(135deg, #006fe8 0%, #0058bc 100%);
+  box-shadow: 0 16rpx 60rpx rgba(0, 88, 188, 0.18);
 }
 
 .headline,
@@ -131,25 +131,25 @@ function toggleRag() {
 }
 
 .headline {
-  margin-top: 34rpx;
-  color: #151820;
-  font-size: 45rpx;
-  font-weight: 900;
-  line-height: 1.2;
+  margin-top: 32rpx;
+  color: #1a1b1f;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 60rpx;
 }
 
 .subtitle {
-  margin-top: 24rpx;
-  color: #283447;
-  font-size: 27rpx;
-  line-height: 1.6;
+  margin-top: 16rpx;
+  color: #414755;
+  font-size: 26rpx;
+  line-height: 40rpx;
 }
 
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20rpx;
-  margin-top: 78rpx;
+  gap: 24rpx;
+  margin-top: 80rpx;
 }
 
 .tool-card {
@@ -157,11 +157,11 @@ function toggleRag() {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  height: 214rpx;
-  padding: 30rpx 32rpx;
-  border-radius: 0;
-  background: #ffffff;
-  box-shadow: 0 18rpx 42rpx rgba(34, 43, 68, 0.04);
+  height: 234rpx;
+  padding: 34rpx;
+  border-radius: 32rpx;
+  background-color: #ffffff !important;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.03) !important;
   text-align: left;
 }
 
@@ -169,43 +169,43 @@ function toggleRag() {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72rpx;
-  height: 72rpx;
+  width: 80rpx;
+  height: 80rpx;
   border-radius: 50%;
 }
 
 .tool-card.blue .tool-icon {
-  color: #005bc8;
-  background: #eef3ff;
+  color: #0058bc;
+  background: rgba(216, 226, 255, 0.3);
 }
 
 .tool-card.purple .tool-icon {
   color: #4b43d8;
-  background: #f1efff;
+  background: rgba(226, 223, 255, 0.3);
 }
 
 .tool-card.orange .tool-icon {
   color: #a83c08;
-  background: #f4f1f6;
+  background: rgba(255, 219, 204, 0.3);
 }
 
 .tool-card.red .tool-icon {
   color: #c81722;
-  background: #f1eff5;
+  background: rgba(255, 218, 214, 0.25);
 }
 
 .tool-title {
   margin-top: 20rpx;
-  color: #151820;
-  font-size: 28rpx;
-  font-weight: 900;
+  color: #1a1b1f;
+  font-size: 26rpx;
+  font-weight: 600;
 }
 
 .tool-desc {
   margin-top: 8rpx;
-  color: #283447;
+  color: #414755;
   font-size: 22rpx;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .chat-panel {
@@ -221,62 +221,64 @@ function toggleRag() {
   padding: 20rpx 24rpx;
   border-radius: 24rpx;
   background: #ffffff;
-  color: #283447;
-  box-shadow: 0 12rpx 30rpx rgba(34, 43, 68, 0.05);
+  color: #414755;
+  box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.04);
   font-size: 27rpx;
   line-height: 1.65;
 }
 
 .bubble.user {
   align-self: flex-end;
-  background: #005bc8;
+  background: #0058bc;
   color: #ffffff;
 }
 
 .composer {
   position: fixed;
-  left: 36rpx;
-  right: 36rpx;
-  bottom: calc(112rpx + env(safe-area-inset-bottom));
+  left: 40rpx;
+  right: 40rpx;
+  bottom: calc(152rpx + env(safe-area-inset-bottom));
   z-index: 25;
   display: flex;
   align-items: center;
-  gap: 18rpx;
-  min-height: 90rpx;
-  padding: 12rpx 16rpx;
-  border-radius: 54rpx;
-  background: #ffffff;
-  box-shadow: 0 18rpx 42rpx rgba(34, 43, 68, 0.08);
+  gap: 16rpx;
+  min-height: 144rpx;
+  padding: 18rpx;
+  border: 1rpx solid rgba(227, 226, 231, 0.5);
+  border-radius: 48rpx;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 16rpx 30rpx rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(24rpx);
 }
 
 .image-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 58rpx;
-  height: 58rpx;
+  width: 80rpx;
+  height: 80rpx;
 }
 
 .composer input {
   flex: 1;
   min-width: 0;
-  height: 68rpx;
-  padding: 0 26rpx;
-  border-radius: 38rpx;
-  background: #f0f0f6;
-  color: #151820;
-  font-size: 27rpx;
+  height: 108rpx;
+  padding: 0 32rpx;
+  border-radius: 32rpx;
+  background: #f4f3f8;
+  color: #1a1b1f;
+  font-size: 28rpx;
 }
 
 .send-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68rpx;
-  height: 68rpx;
+  width: 80rpx;
+  height: 80rpx;
   border-radius: 50%;
-  background: #005bc8;
-  box-shadow: 0 10rpx 20rpx rgba(0, 91, 200, 0.26);
+  background-color: #0058bc !important;
+  box-shadow: 0 12rpx 24rpx rgba(0, 88, 188, 0.24) !important;
 }
 
 .send-btn[disabled] {

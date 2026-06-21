@@ -22,13 +22,22 @@ const form = ref({
   grade: "",
 });
 
-const isGuest = computed(() => authStore.user?.role === "GUEST" || authStore.token === "GUEST_TOKEN");
+const isGuest = computed(() => !authStore.token || authStore.user?.role === "GUEST" || authStore.token === "GUEST_TOKEN");
 
 const stats = computed(() => [
   { value: favorites.value.length || 0, label: "动态" },
-  { value: profile.value?.role === "GUEST" ? "0" : "1.2k", label: "粉丝" },
-  { value: profile.value?.role === "GUEST" ? "0" : "350", label: "关注" },
+  { value: isGuest.value ? "0" : "1.2k", label: "粉丝" },
+  { value: isGuest.value ? "0" : "350", label: "关注" },
 ]);
+
+const roleLabel = computed(() => {
+  const role = profile.value?.role;
+  if (role === "SUPER_ADMIN") return "超级管理员";
+  if (role === "ADMIN") return "管理员";
+  if (role === "TEACHER") return "教师";
+  if (role === "GUEST") return "游客";
+  return "学生";
+});
 
 const menus = [
   { key: "posts", label: "我的发布", icon: "grid", tone: "blue" },
@@ -137,7 +146,7 @@ onPullDownRefresh(() => {
 
 <template>
   <view class="shell">
-    <AppTopBar title="Campus Square" home-target="/pages/square/square" />
+    <AppTopBar title="个人" home-target="/pages/square/square" />
 
     <view class="page">
       <view class="identity">
@@ -148,7 +157,8 @@ onPullDownRefresh(() => {
           </view>
         </view>
         <text class="name">{{ profile?.nickname || "未登录用户" }}</text>
-        <text class="student-id">Student ID: {{ profile?.studentNo || profile?.id || "Guest" }}</text>
+        <text class="student-id">学号：{{ profile?.studentNo || profile?.id || "Guest" }}</text>
+        <text class="role-pill">{{ roleLabel }}</text>
         <text class="bio">{{ profile?.bio || profile?.major || "还没有填写个人简介。" }}</text>
       </view>
 
@@ -179,8 +189,8 @@ onPullDownRefresh(() => {
         <button :loading="saving" @tap="saveProfile">保存资料</button>
       </view>
 
-      <button v-if="isGuest" class="login-btn" @tap="goLogin">登录账号</button>
-      <button v-else class="logout-btn" @tap="logout">退出登录</button>
+      <button v-if="isGuest" class="account-btn login-btn" @tap="goLogin">登录账号</button>
+      <button v-else class="account-btn logout-btn" @tap="logout">退出登录</button>
 
       <view v-if="loading" class="state-text">加载中...</view>
     </view>
@@ -192,12 +202,12 @@ onPullDownRefresh(() => {
 <style scoped>
 .shell {
   min-height: 100vh;
-  background: #f7f7fb;
+  background: #faf9fe;
 }
 
 .page {
   min-height: 100vh;
-  padding: 58rpx 36rpx 132rpx;
+  padding: 64rpx 40rpx 152rpx;
 }
 
 .identity {
@@ -211,23 +221,24 @@ onPullDownRefresh(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 184rpx;
-  height: 184rpx;
+  width: 256rpx;
+  height: 256rpx;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d8d2ff 0%, #ffffff 52%, #ffd6d2 100%);
+  background: #ffffff;
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.08);
 }
 
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 160rpx;
-  height: 160rpx;
+  width: 240rpx;
+  height: 240rpx;
   overflow: hidden;
   border: 8rpx solid #ffffff;
   border-radius: 50%;
   background: #eaf2ff;
-  color: #005bc8;
+  color: #0058bc;
   font-size: 54rpx;
   font-weight: 900;
 }
@@ -239,6 +250,7 @@ onPullDownRefresh(() => {
 
 .name,
 .student-id,
+.role-pill,
 .bio,
 .stat-value,
 .stat-label,
@@ -247,57 +259,69 @@ onPullDownRefresh(() => {
 }
 
 .name {
-  margin-top: 36rpx;
-  color: #151820;
-  font-size: 52rpx;
-  font-weight: 900;
-  line-height: 1.1;
+  margin-top: 32rpx;
+  color: #1a1b1f;
+  font-size: 56rpx;
+  font-weight: 600;
+  letter-spacing: -1.12rpx;
+  line-height: 68rpx;
 }
 
 .student-id {
-  margin-top: 14rpx;
-  padding: 8rpx 26rpx;
-  border-radius: 28rpx;
-  background: #e2e2e8;
-  color: #283447;
-  font-size: 25rpx;
+  margin-top: 0;
+  padding: 8rpx 24rpx;
+  border-radius: 999rpx;
+  background: #e3e2e7;
+  color: #414755;
+  font-size: 24rpx;
   font-weight: 500;
+  line-height: 36rpx;
+}
+
+.role-pill {
+  margin-top: 12rpx;
+  color: #8a91a2;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
 }
 
 .bio {
   max-width: 520rpx;
   margin-top: 16rpx;
-  color: #737b8d;
+  color: #414755;
   font-size: 24rpx;
   line-height: 1.5;
 }
 
 .stats-card {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 46rpx;
-  padding: 34rpx 0;
-  border-radius: 72rpx;
+  display: flex;
+  align-items: center;
+  margin-top: 48rpx;
+  padding: 42rpx 0;
+  border-radius: 48rpx;
   background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.06);
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.03);
 }
 
 .stat-item {
   position: relative;
+  width: 33.3333%;
+  flex: 0 0 33.3333%;
   text-align: center;
 }
 
 .stat-value {
-  color: #005bc8;
+  color: #1a1b1f;
   font-size: 40rpx;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .stat-label {
   margin-top: 8rpx;
-  color: #283447;
-  font-size: 24rpx;
-  font-weight: 900;
+  color: #414755;
+  font-size: 22rpx;
+  font-weight: 500;
 }
 
 .stat-line {
@@ -306,26 +330,29 @@ onPullDownRefresh(() => {
   right: 0;
   width: 1rpx;
   height: 72rpx;
-  background: #e3e5ec;
+  background: rgba(193, 198, 215, 0.3);
 }
 
 .menu-card,
 .form-card {
   margin-top: 48rpx;
   overflow: hidden;
-  border-radius: 42rpx;
+  border: 1rpx solid rgba(193, 198, 215, 0.3);
+  border-radius: 48rpx;
   background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.06);
+  box-shadow: 0 8rpx 60rpx rgba(0, 0, 0, 0.03);
 }
 
 .menu-item {
   display: flex;
   align-items: center;
   gap: 28rpx;
+  width: 100%;
   height: 132rpx;
-  padding: 0 30rpx;
-  border-bottom: 1rpx solid #e4e5ec;
-  color: #151820;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid rgba(193, 198, 215, 0.3);
+  color: #1a1b1f;
+  background-color: #ffffff !important;
   text-align: left;
 }
 
@@ -337,36 +364,36 @@ onPullDownRefresh(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 70rpx;
-  height: 70rpx;
-  flex: 0 0 70rpx;
+  width: 68rpx;
+  height: 68rpx;
+  flex: 0 0 68rpx;
   border-radius: 50%;
 }
 
 .menu-icon.blue {
-  color: #005bc8;
-  background: #eaf2ff;
+  color: #0058bc;
+  background-color: rgba(216, 226, 255, 0.3);
 }
 
 .menu-icon.purple {
   color: #4b43d8;
-  background: #f1efff;
+  background-color: rgba(226, 223, 255, 0.3);
 }
 
 .menu-icon.orange {
   color: #a83c08;
-  background: #fff0ea;
+  background-color: rgba(255, 219, 204, 0.3);
 }
 
 .menu-icon.gray {
   color: #394150;
-  background: #e6e7ec;
+  background-color: #e3e2e7;
 }
 
 .menu-item text {
   flex: 1;
   min-width: 0;
-  font-size: 31rpx;
+  font-size: 32rpx;
   font-weight: 500;
 }
 
@@ -389,8 +416,8 @@ onPullDownRefresh(() => {
 .form-card textarea {
   width: 100%;
   border-radius: 22rpx;
-  background: #f0f0f6;
-  color: #151820;
+  background: #f4f3f8;
+  color: #1a1b1f;
   font-size: 27rpx;
 }
 
@@ -407,23 +434,29 @@ onPullDownRefresh(() => {
 .form-card button {
   height: 74rpx;
   border-radius: 26rpx;
-  background: #005bc8;
+  background-color: #0058bc !important;
   color: #ffffff;
   font-size: 27rpx;
   font-weight: 900;
 }
 
-.logout-btn,
-.login-btn {
+.account-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160rpx;
   height: 72rpx;
   margin: 48rpx auto 0;
-  color: #c81722;
   font-size: 27rpx;
-  font-weight: 500;
+  font-weight: 700;
+}
+
+.logout-btn {
+  color: #c81722;
 }
 
 .login-btn {
-  color: #005bc8;
+  color: #0058bc;
 }
 
 .state-text {

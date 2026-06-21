@@ -215,10 +215,10 @@ onReachBottom(() => {
 
       <view class="section-head">
         <text>校园动态</text>
-        <button @tap="handleCreateTap">发布</button>
+        <button @tap="handleCreateTap">查看全部</button>
       </view>
 
-      <view class="sort-tabs">
+      <view class="sort-tabs" aria-label="动态排序">
         <button
           v-for="item in sortTabs"
           :key="item.key"
@@ -248,7 +248,6 @@ onReachBottom(() => {
             <AppIcon name="more" :size="28" color="#283447" />
           </view>
 
-          <text class="post-title">{{ postTitle(post) }}</text>
           <text class="post-content">{{ postPreview(post.content) }}</text>
 
           <image v-if="postImage(post)" class="post-image" :src="postImage(post)" mode="aspectFill" />
@@ -285,28 +284,30 @@ onReachBottom(() => {
 <style scoped>
 .shell {
   min-height: 100vh;
-  background: #f7f7fb;
+  background: #faf9fe;
 }
 
 .page {
   min-height: 100vh;
-  padding: 28rpx 30rpx 132rpx;
+  padding: 40rpx 40rpx 152rpx;
 }
 
 .search-pill {
   display: flex;
   align-items: center;
-  gap: 22rpx;
+  gap: 24rpx;
   width: 100%;
-  height: 92rpx;
+  height: 118rpx;
   padding: 0 34rpx;
-  border: 1rpx solid #e5e6ef;
-  border-radius: 50rpx;
-  background: #f2f2f8;
-  color: #aeb5c8;
-  font-size: 28rpx;
-  font-weight: 700;
+  border: 1rpx solid rgba(227, 226, 231, 0.5);
+  border-radius: 999rpx;
+  background-color: rgba(244, 243, 248, 0.8) !important;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.02) !important;
+  color: #c1c6d7;
+  font-size: 32rpx;
+  font-weight: 500;
   text-align: left;
+  backdrop-filter: blur(12rpx);
 }
 
 .search-pill text {
@@ -316,8 +317,8 @@ onReachBottom(() => {
 .shortcut-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20rpx;
-  margin: 42rpx 0 36rpx;
+  gap: 24rpx;
+  margin: 48rpx 0 44rpx;
 }
 
 .shortcut {
@@ -326,66 +327,68 @@ onReachBottom(() => {
   align-items: center;
   gap: 16rpx;
   min-width: 0;
-  height: 148rpx;
-  border-radius: 58rpx;
-  background: #ffffff;
-  box-shadow: 0 18rpx 42rpx rgba(34, 43, 68, 0.06);
-  color: #151820;
-  font-size: 22rpx;
-  font-weight: 900;
+  height: 200rpx;
+  padding: 32rpx 0;
+  border-radius: 96rpx;
+  background-color: #ffffff !important;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.03) !important;
+  color: #414755;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 .shortcut-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68rpx;
-  height: 68rpx;
-  margin-top: 24rpx;
+  width: 96rpx;
+  height: 96rpx;
   border-radius: 50%;
 }
 
 .shortcut.blue .shortcut-icon {
-  color: #005bc8;
-  background: #eaf2ff;
+  color: #0058bc;
+  background: rgba(216, 226, 255, 0.4);
 }
 
 .shortcut.purple .shortcut-icon {
   color: #4941d8;
-  background: #f0eeff;
+  background: rgba(226, 223, 255, 0.4);
 }
 
 .shortcut.orange .shortcut-icon {
   color: #a83c08;
-  background: #fff1ea;
+  background: rgba(255, 219, 204, 0.4);
 }
 
 .shortcut.gray .shortcut-icon {
   color: #394150;
-  background: #f0f0f4;
+  background: #e3e2e7;
 }
 
 .section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18rpx;
+  margin-bottom: 28rpx;
 }
 
 .section-head text {
-  color: #0d1118;
-  font-size: 36rpx;
-  font-weight: 900;
+  color: #1a1b1f;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 52rpx;
 }
 
 .section-head button {
-  color: #005bc8;
-  font-size: 28rpx;
-  font-weight: 800;
+  color: #0058bc;
+  font-size: 32rpx;
+  font-weight: 500;
 }
 
 .sort-tabs {
-  display: flex;
+  display: none;
   gap: 12rpx;
   margin-bottom: 18rpx;
 }
@@ -401,45 +404,48 @@ onReachBottom(() => {
 }
 
 .sort-tabs button.active {
-  color: #005bc8;
+  color: #0058bc;
   background: #eaf2ff;
 }
 
 .feed {
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
+  gap: 32rpx;
 }
 
 .post-card,
 .empty-card {
-  border-radius: 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 32rpx;
   background: #ffffff;
-  box-shadow: 0 18rpx 44rpx rgba(34, 43, 68, 0.06);
+  box-shadow: 0 16rpx 30rpx rgba(0, 0, 0, 0.04);
 }
 
 .post-card {
-  padding: 34rpx;
+  padding: 42rpx;
+  backdrop-filter: blur(4rpx);
 }
 
 .post-head {
   display: flex;
   align-items: center;
-  gap: 18rpx;
+  gap: 24rpx;
 }
 
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 66rpx;
-  height: 66rpx;
+  width: 80rpx;
+  height: 80rpx;
   overflow: hidden;
   border-radius: 50%;
-  background: #eaf2ff;
-  color: #005bc8;
+  border: 1rpx solid rgba(193, 198, 215, 0.3);
+  background: #e9e7ed;
+  color: #0058bc;
   font-size: 28rpx;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .avatar image {
@@ -460,15 +466,16 @@ onReachBottom(() => {
 }
 
 .name {
-  color: #0d1118;
-  font-size: 29rpx;
-  font-weight: 900;
+  color: #1a1b1f;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 48rpx;
 }
 
 .meta {
-  margin-top: 8rpx;
-  color: #283447;
-  font-size: 24rpx;
+  color: #414755;
+  font-size: 32rpx;
+  line-height: 48rpx;
 }
 
 .post-title {
@@ -480,18 +487,20 @@ onReachBottom(() => {
 }
 
 .post-content {
-  margin-top: 10rpx;
-  color: #202633;
-  font-size: 29rpx;
-  line-height: 1.75;
+  margin-top: 32rpx;
+  color: #1a1b1f;
+  font-size: 32rpx;
+  font-weight: 500;
+  line-height: 52rpx;
 }
 
 .post-image {
   width: 100%;
-  height: 280rpx;
-  margin-top: 26rpx;
-  border-radius: 44rpx;
-  background: #eef0f6;
+  height: 384rpx;
+  margin-top: 32rpx;
+  border-radius: 96rpx;
+  background: #f4f3f8;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
 }
 
 .tag-row {
@@ -502,33 +511,34 @@ onReachBottom(() => {
 }
 
 .tag {
-  color: #005bc8;
+  color: #0058bc;
   font-size: 23rpx;
   font-weight: 800;
 }
 
 .divider {
   height: 1rpx;
-  margin: 30rpx 0 22rpx;
-  background: #eceef4;
+  margin: 32rpx 0 30rpx;
+  background: rgba(233, 231, 237, 0.5);
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 34rpx;
+  gap: 48rpx;
 }
 
 .actions button {
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  color: #283447;
-  font-size: 28rpx;
+  gap: 16rpx;
+  color: #414755;
+  font-size: 32rpx;
+  font-weight: 500;
 }
 
 .actions button.active {
-  color: #005bc8;
+  color: #0058bc;
 }
 
 .actions .save {

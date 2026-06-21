@@ -52,13 +52,15 @@ function switchTab(url: string, key: string) {
   right: 0;
   bottom: 0;
   z-index: 30;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  height: calc(118rpx + env(safe-area-inset-bottom));
-  padding: 14rpx 18rpx calc(18rpx + env(safe-area-inset-bottom));
-  border-top: 1rpx solid rgba(19, 29, 46, 0.05);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 -14rpx 34rpx rgba(28, 38, 58, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21rpx;
+  height: calc(128rpx + env(safe-area-inset-bottom));
+  padding: 0 27rpx env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24rpx);
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.05);
 }
 
 .tab-item {
@@ -67,19 +69,20 @@ function switchTab(url: string, key: string) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6rpx;
-  min-width: 0;
-  height: 86rpx;
-  border-radius: 44rpx;
-  color: #283447;
-  font-size: 21rpx;
-  font-weight: 800;
-  letter-spacing: 0;
+  gap: 5rpx;
+  width: 128rpx;
+  height: 96rpx;
+  flex: 0 0 128rpx;
+  border-radius: 96rpx;
+  color: #414755;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 .tab-item.active {
-  color: #005bc8;
-  background: #eef3ff;
+  color: #0058bc;
+  background-color: rgba(216, 226, 255, 0.3) !important;
 }
 
 .icon-wrap {
@@ -91,12 +94,12 @@ function switchTab(url: string, key: string) {
 
 .badge {
   position: absolute;
-  top: -2rpx;
-  right: -8rpx;
-  width: 13rpx;
-  height: 13rpx;
-  border: 2rpx solid #ffffff;
+  top: -8rpx;
+  right: -12rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border: 3rpx solid #ffffff;
   border-radius: 50%;
-  background: #c81722;
+  background: #ba1a1a;
 }
 </style>
