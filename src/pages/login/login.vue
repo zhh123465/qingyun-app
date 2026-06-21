@@ -190,6 +190,7 @@ async function handleWechatLogin() {
   if (wechatLoading.value) return;
   wechatLoading.value = true;
   try {
+    showToast("正在获取微信登录凭证");
     const code = await getWechatLoginCode();
     const result = await wechatLogin(code);
     finishLogin(result);
@@ -414,7 +415,7 @@ onBeforeUnmount(() => {
       </view>
 
       <view class="social-row">
-        <button class="social" :disabled="wechatLoading" @click="handleWechatLogin">
+        <button class="social" :disabled="wechatLoading" @tap="handleWechatLogin">
           {{ wechatLoading ? "..." : "微" }}
         </button>
         <button class="social" :disabled="qqLoading" @click="handleQqLogin">
